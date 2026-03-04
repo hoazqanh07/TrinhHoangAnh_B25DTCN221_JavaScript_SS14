@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+</head>
+
+<body>
+    Thêm sản phẩm</h2>
+
+    <input type="text" id="name" placeholder="Tên sản phẩm">
+    <input type="number" id="price" placeholder="Giá">
+    <button id="add-btn">Thêm</button>
+
+    <br><br>
+
+    <input type="text" id="search-input" placeholder="Tìm sản phẩm...">
+
+    <br><br>
+
+    <button id="sort-asc">Sắp xếp giá: Thấp → Cao</button>
+    <button id="sort-desc">Sắp xếp giá: Cao → Thấp</button>
+
+    <ul id="product-list"></ul>
+
+    <script>
+
+        const nameInput = document.getElementById("name");
+        const priceInput = document.getElementById("price");
+        const addBtn = document.getElementById("add-btn");
+        const productList = document.getElementById("product-list");
+        const searchInput = document.getElementById("search-input");
+        const sortAscBtn = document.getElementById("sort-asc");
+        const sortDescBtn = document.getElementById("sort-desc");
+
+        let products = [];
+
+        function renderProducts(list) {
+            productList.innerHTML = "";
+
+            list.forEach(function (product) {
+
+                const li = document.createElement("li");
+
+                const nameP = document.createElement("p");
+                nameP.textContent = product.name;
+
+                const priceP = document.createElement("p");
+                priceP.textContent = "Giá: " + product.price + " VND";
+
+                const editBtn = document.createElement("button");
+                editBtn.textContent = "Sửa";
+
+                const deleteBtn = document.createElement("button");
+                deleteBtn.textContent = "Xóa";
+
+                editBtn.addEventListener("click", function () {
+                    const newPrice = prompt("Nhập giá mới:");
+                    if (newPrice && !isNaN(newPrice)) {
+                        product.price = Number(newPrice);
+                        renderProducts(products);
+                    }
+                });
+
+                deleteBtn.addEventListener("click", function () {
+                    products = products.filter(function (p) {
+                        return p !== product;
+                    });
+                    renderProducts(products);
+                });
+
+                li.appendChild(nameP);
+                li.appendChild(priceP);
+                li.appendChild(editBtn);
+                li.appendChild(deleteBtn);
+
+                productList.appendChild(li);
+
+            });
+        }
+
+        addBtn.addEventListener("click", function () {
+
+            const name = nameInput.value.trim();
+            const price = priceInput.value.trim();
+
+            if (name === "" || price === "" || isNaN(price)) {
+                alert("Dữ liệu không hợp lệ");
+                return;
+            }
+            const newProduct = {
+                name: name,
+                price: Number(price)
+            };
+
+            products.push(newProduct);
+            renderProducts(products);
+
+            nameInput.value = "";
+            priceInput.value = "";
+
+        });
+
+        searchInput.addEventListener("input", function () {
+            const keyword = searchInput.value.toLowerCase();
+            const filtered = products.filter(function (product) {
+                return product.name.toLowerCase().includes(keyword);
+            });
+            renderProducts(filtered);
+
+        });
+
+        sortAscBtn.addEventListener("click", function () {
+            products.sort(function (a, b) {
+                return a.price - b.price;
+            });
+            renderProducts(products);
+        });
+
+        sortDescBtn.addEventListener("click", function () {
+            products.sort(function (a, b) {
+                return b.price - a.price;
+            });
+            renderProducts(products);
+        });
+
+    </script>
+
+</body>
+
+</html>

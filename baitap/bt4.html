@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .product-item {
+            border: 1px solid #ccc;
+            padding: 10px;
+            margin: 5px 0;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Danh sách sản phẩm</h2>
+
+    <ul id="product-list"></ul>
+
+    <form id="product-form">
+        <input type="text" id="product-name" placeholder="Tên sản phẩm">
+        <input type="number" id="product-price" placeholder="Giá">
+        <button type="submit">Thêm</button>
+    </form>
+    <script>
+
+        const productList = document.getElementById("product-list");
+        const form = document.getElementById("product-form");
+        const nameInput = document.getElementById("product-name");
+        const priceInput = document.getElementById("product-price");
+
+        function formatPrice(number) {
+            return Number(number).toLocaleString("vi-VN");
+        }
+
+        form.addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+            const nameValue = nameInput.value.trim();
+            const priceValue = priceInput.value.trim();
+
+            if (nameValue === "" || priceValue === "") {
+                alert("Nhập đầy đủ thông tin");
+                return;
+            }
+
+            const li = document.createElement("li");
+
+            const div = document.createElement("div");
+            div.className = "product-item";
+
+            const name = document.createElement("p");
+            name.textContent = "Tên: " + nameValue;
+
+            const price = document.createElement("p");
+            price.textContent = "Giá: " + formatPrice(priceValue) + " VND";
+
+            const deleteBtn = document.createElement("button");
+            deleteBtn.textContent = "Xóa";
+
+            deleteBtn.addEventListener("click", function () {
+                const confirmDelete = confirm("Bạn có chắc muốn xóa không?");
+                if (confirmDelete) {
+                    productList.removeChild(li);
+                }
+            });
+
+            const editBtn = document.createElement("button");
+            editBtn.textContent = "Sửa giá";
+
+            editBtn.addEventListener("click", function () {
+
+                const newPrice = prompt("Nhập giá mới (VND):");
+
+                if (newPrice === null || newPrice.trim() === "" || isNaN(newPrice)) {
+                    alert("Giá không hợp lệ");
+                    return;
+                }
+
+                price.textContent = "Giá: " + formatPrice(newPrice) + " VND";
+
+            });
+
+            div.appendChild(name);
+            div.appendChild(price);
+            div.appendChild(deleteBtn);
+            div.appendChild(editBtn);
+
+            li.appendChild(div);
+
+            productList.appendChild(li);
+
+            nameInput.value = "";
+            priceInput.value = "";
+
+        });
+
+    </script>
+</body>
+
+</html>
